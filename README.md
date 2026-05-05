@@ -68,8 +68,8 @@ Validated closed-loop headline:
 - `no_controller`: `0.333`
 - `static_equal_weights`: `0.333`
 - classical topology controller: `0.333`
-- group-dropout MLP: `0.557`
-- ablation-informed MLP: `0.487`
+- group-dropout MLP refinement: `0.557`
+- ablation-informed MLP refinement: `0.487`
 
 Interpretation:
 
@@ -78,6 +78,33 @@ Interpretation:
 - it slightly beats the current conservative rule-oracle topology controller
 - `dampen_harmful` remains the most important beneficial learned behavior
 - exact values may vary slightly with seeds and environment details
+
+## Exploratory Extensions
+
+This repository also includes several **offline and exploratory** control
+extensions that are useful for research, but are **not** the validated
+headline system result.
+
+Graph-native offline probes:
+
+- pure-PyTorch mean-aggregation GNN: `0.497 / 0.355 / 0.468`
+- custom edge-aware GAT: `0.532 / 0.444 / 0.539`
+- hybrid GAT + engineered features: `0.756 / 0.785 / 0.759`
+
+Runtime-safe control probes:
+
+- runtime-safe edge `ΔA_t` prediction is feasible offline
+- conservative and threshold-swept edge-update controllers were safe but did
+  not improve closed-loop task outcomes
+- edge-to-node aggregation and hierarchical local-global controllers remained
+  exploratory and did not beat the validated topology MLP online
+
+Main takeaway:
+
+- stronger graph-native representations can look very good offline
+- offline performance alone did **not** guarantee stronger closed-loop control
+- the validated public claim therefore remains the engineered-feature MLP
+  topology controller
 
 ## Installation
 
@@ -158,7 +185,7 @@ Expected output directory:
 
 - `results/topology_mlp/`
 
-### 4. Train the topology GRU
+### 4. Train the topology GRU baseline
 
 Validated command:
 
@@ -178,6 +205,9 @@ python3 scripts/train_topology_gru.py --class-weighted-loss
 Expected output directory:
 
 - `results/topology_gru/`
+
+The GRU path is included as a secondary sequence baseline, but it is **not**
+the main validated paper controller.
 
 ### 5. Run the closed-loop topology benchmark
 
@@ -209,6 +239,30 @@ Expected benchmark artifacts include:
 
 For the validated internal paths, see [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
+## Exploratory Reproduction Paths
+
+Beyond the validated topology MLP benchmark, the repo includes additional
+research paths:
+
+- graph-feature ablation:
+  - `python3 scripts/run_v5_2_graph_feature_ablation.py`
+- group-regularized topology MLP variants:
+  - `python3 scripts/run_v5_3_group_regularized_mlp.py`
+- pure-PyTorch graph-native probes:
+  - `python3 scripts/run_v5_4_graph_native_probe.py`
+  - `python3 scripts/train_v5_4_torch_gnn.py`
+  - `python3 scripts/train_v5_4_custom_gat.py`
+  - `python3 scripts/train_v5_4_hybrid_gat.py`
+- runtime-safe `ΔA_t` and local-global control:
+  - `python3 scripts/build_runtime_safe_graph_dataset.py`
+  - `python3 scripts/train_runtime_safe_delta_a.py`
+  - `python3 scripts/build_runtime_safe_local_global_control_dataset.py`
+  - `python3 scripts/train_runtime_safe_local_global_model.py`
+
+These paths are included so other researchers can extend the work locally, but
+they should be interpreted through the accompanying docs rather than treated as
+headline validated results.
+
 ## Repository Structure
 
 ```text
@@ -218,6 +272,13 @@ sentinel_graph/
   v5_classical_topology_controller.py
   v5_feature_ablation.py
   v5_group_regularization.py
+  v5_4_torch_gnn.py
+  v5_4_custom_gat.py
+  v5_4_hybrid_gat.py
+  runtime_safe_graph_dataset.py
+  runtime_safe_delta_model.py
+  runtime_safe_local_global_model.py
+  hierarchical_outcome_controller.py
 
 scripts/
   build_topology_rows.py
@@ -230,6 +291,14 @@ scripts/
   run_v5_topology_closed_loop.py
   run_v5_2_graph_feature_ablation.py
   run_v5_3_group_regularized_mlp.py
+  run_v5_4_graph_native_probe.py
+  train_v5_4_torch_gnn.py
+  train_v5_4_custom_gat.py
+  train_v5_4_hybrid_gat.py
+  build_runtime_safe_graph_dataset.py
+  train_runtime_safe_delta_a.py
+  build_runtime_safe_local_global_control_dataset.py
+  train_runtime_safe_local_global_model.py
 
 docs/
   SENTINEL_GRAPH_REFOCUSED_THESIS.md
@@ -237,6 +306,10 @@ docs/
   SENTINEL_GRAPH_CLASSICAL_TOPOLOGY_BASELINE.md
   SENTINEL_GRAPH_V5_2_GRAPH_FEATURE_ABLATION.md
   SENTINEL_GRAPH_V5_3_GROUP_REGULARIZED_MLP.md
+  SENTINEL_GRAPH_V5_4_GRAPH_NATIVE_PROBE.md
+  SENTINEL_GRAPH_RUNTIME_SAFE_DELTA_A_TRAINING.md
+  SENTINEL_GRAPH_RUNTIME_SAFE_LOCAL_GLOBAL_TRAINING.md
+  SENTINEL_GRAPH_HIERARCHICAL_OUTCOME_CONTROLLER.md
   REPRODUCIBILITY.md
 
 archive/
@@ -262,6 +335,15 @@ Main offline result paths:
   `results/v5_1_topology_offline/`
 - public-friendly examples:
   `results/topology_mlp/`, `results/topology_gru/`
+
+Exploratory result families discussed in the docs:
+
+- graph-native probe outputs under `results/v5_4_graph_native_probe/`
+- runtime-safe `ΔA_t` outputs under `results/runtime_safe_delta_a_training/`
+- local-global graph-control outputs under
+  `results/runtime_safe_local_global_control_training/`
+- hierarchical outcome-aware controller outputs under
+  `results/hierarchical_outcome_aware_controller/`
 
 Main closed-loop result paths:
 
@@ -315,6 +397,8 @@ Exact smoke commands are listed in [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILIT
   raw influence-weight summaries.
 - Spectral and connectivity features are currently better treated as
   diagnostics than as primary learning inputs.
+- Strong graph-native and local-global offline results did **not** reliably
+  transfer into stronger closed-loop control.
 - This repository does **not** claim a formal Byzantine fault-tolerance
   guarantee.
 - The current rule-oracle topology controller is heuristic, not a true upper

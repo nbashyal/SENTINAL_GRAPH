@@ -1,0 +1,6 @@
+controller_name,final_answer_accuracy,macro_f1,weighted_f1,episodes,liveness_failure_rate,average_messages,control_utility_score
+v5_1_learned_mlp_topology_controller,0.597,0.476,0.740,300,0.167,3.913,0.249
+rule_oracle_topology_controller,0.580,0.398,0.672,300,0.167,3.207,0.362
+no_controller,0.333,0.333,0.500,300,0.167,0.000,0.172
+static_equal_weights,0.333,0.333,0.500,300,0.167,7.667,-0.124
+

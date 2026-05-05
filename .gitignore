@@ -1,0 +1,27 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.swp
+*.swo
+
+# Generated experiment artifacts
+results/
+!results/public_summary/
+!results/public_summary/**
+
+# Generated graph/native datasets and training rows
+data/*.jsonl
+!data/fixtures/*.jsonl
+data/runtime_safe_graphs_topology.jsonl
+data/runtime_safe_graphs_local_global_control.jsonl
+data/training_rows_balanced_v1.jsonl
+data/v5_4_graph_native_probe/*.pt
+data/models/
+data/normalized/
+data/raw/
+data/splits/
+
+# Local smoke outputs and temporary rows
+data/tmp_training_rows.jsonl

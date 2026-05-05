@@ -1,0 +1,5 @@
+model_name,mean_accuracy,mean_macro_f1,mean_weighted_f1
+v5_1_mlp,0.636,0.533,0.606
+v5_1_gru,0.613,0.568,0.629
+v5_mlp,0.634,0.527,0.608
+v5_gru,0.645,0.607,0.663

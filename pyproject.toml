@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-graph"
+version = "0.1.0"
+description = "Simulation-first graph-control scaffold for scientific multi-agent literature synthesis."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "SENTINEL-GRAPH Contributors" }
+]
+dependencies = [
+  "networkx>=3.2,<4",
+  "numpy>=1.26,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+]
+modeling = [
+  "torch>=2.0",
+]
+
+[project.scripts]
+sentinel-graph = "sentinel_graph.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["sentinel_graph*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

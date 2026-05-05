@@ -1,0 +1,3 @@
+{"id":"scifact-1","query":"Does aspirin reduce inflammation?","claim":"Aspirin has anti-inflammatory effects.","evidence":["Aspirin inhibits cyclooxygenase activity."],"support_strength":0.91,"novelty_score":0.84,"disputed":false,"domain":"biomedical"}
+{"id":"scifact-2","query":"Does vitamin C cure influenza?","claim":"Vitamin C cures influenza in all patients.","evidence":["Evidence is mixed and context dependent."],"support_strength":0.42,"novelty_score":0.61,"disputed":true,"domain":"biomedical"}
+
